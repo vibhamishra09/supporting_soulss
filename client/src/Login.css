@@ -1,0 +1,617 @@
+
+/* General Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip !important; /* clip works better than hidden in modern browsers */
+  position: relative;
+  
+}
+
+html {
+  scroll-behavior: smooth;
+
+
+}
+
+body {
+  background-color: black;
+  color: white;
+  overflow-x: hidden; /* Prevents horizontal scrollbar from animations */
+  
+}
+
+/* Header */
+header {
+  background-color: #fcd563;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 40px;
+  position: relative;
+  z-index: 1001;
+  flex-wrap: nowrap;
+}
+
+.logo {
+  display: flex;
+  align-items: right;
+}
+
+.logo img {
+  height: 100px;
+  width: 200px;
+  
+  transition: all 0.3s ease;
+}
+
+.menu-toggle {
+  display: none; /* Hidden on desktop */
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: black;
+}
+
+nav {
+  flex: 1;
+  margin-left: 40px;
+  cursor: pointer;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+    gap: 90px;
+    margin: 0;
+    padding: 0;
+  }
+  
+  header nav ul li {
+    display: inline-block;
+    font-weight: 500;
+  }
+  
+  header nav ul a {
+    text-decoration: none;
+    color: black;
+  }
+
+nav ul li:hover {
+  color: #333;
+}
+
+.nav-logo img {
+    height: 60px;
+    width: auto;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Sidebar for Mobile */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+  display: none;
+}
+
+.overlay.active {
+  display: block;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 280px;
+  background-color: #222;
+  padding: 20px;
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out;
+  transform: translateX(-100%);
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.sidebar .close-btn {
+  align-self: flex-end;
+  font-size: 24px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 40px;
+}
+
+.sidebar ul li {
+  padding: 15px 0;
+  color: white;
+  border-bottom: 1px solid #444;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 80px 40px;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 90vh;
+}
+
+.hero-left {
+  max-width: 600px;
+}
+
+.hero-left h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  font-weight: 800;
+  color: #ffc400;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-left p {
+  margin-top: 10px;
+  margin-bottom: 30px;
+  font-size: 20px;
+  color: #ccc;
+  letter-spacing: 0.5px;
+}
+
+.hero-buttons {
+   display: flex;
+   gap: 10px;
+}
+
+.btn {
+  padding: 14px 28px;
+  background-color: #333;
+  color: white;
+  border: 1px solid white;
+  border-radius: 5px;
+  margin-right: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #27a00c;
+}
+
+/* Login Card */
+.login-card {
+  background-color: black;
+  border-radius: 30px;
+  border: 2px solid white;
+  color: white;
+  padding: 40px 30px;
+  width: 390px;
+  margin-top: 20px;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+  margin-right: 60px;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.login-card .login-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: rgb(24, 151, 28);
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  margin: 10px 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-card .login-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.login-card .alt-login {
+  width: 100%;
+  padding: 12px;
+  background-color: white;
+  color: black;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  margin: 10px 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.login-card .alt-login:hover {
+    transform: scale(1.03);
+}
+
+.login-card .signup {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.signup span {
+  color: #00c300;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* About Section */
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 60px 40px;
+  background-color: black;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  margin: 50px 0;
+}
+
+.about-text {
+  flex: 1;
+  max-width: 600px;
+}
+
+.about-text h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.about-text h3 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.about-text p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #ccc;
+}
+
+.about-text button {
+  background-color: #00c300;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  border: 2px solid white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.about-text button:hover {
+  background-color: #008a00;
+}
+
+.about-image {
+  flex: 1;
+  text-align: center;
+}
+
+.about-image img {
+  max-width: 90%;
+  height: 400px;
+  border-radius: 20px;
+  transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.05);
+}
+
+/* Session Section */
+.session-section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 80px 40px;
+}
+
+.session-text {
+  flex: 1;
+  max-width: 600px;
+  color: #ccc;
+  font-size: 18px;
+  margin-right: 40px;
+}
+
+.session-box {
+  background-color: black;
+  padding: 40px;
+  border: 2px solid white;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  max-width: 400px;
+  flex-shrink: 0;
+}
+
+.session-box h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.session-box input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+}
+
+.session-box button {
+  width: 100%;
+  padding: 15px;
+  background-color: #f25c05;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.session-box button:hover {
+  background-color: #d94e00;
+  transform: scale(1.02);
+}
+
+/* Testimonial Carousel */
+.carousel {
+  padding: 60px 20px;
+  text-align: center;
+  width: 100%;
+  border-top: 1px solid #333;
+}
+
+.carousel h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.carousel-container {
+  display: flex;
+  overflow-x: auto; /* Enable horizontal scrolling */
+  scroll-behavior: smooth;
+  max-width: 1000px;
+  margin: 0 auto;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+  padding-bottom: 20px;
+}
+
+.carousel-container::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome, Safari and Opera */
+}
+
+.testimonial-card {
+  background-color: #f0f0f0;
+  color: black;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 0 10px;
+  min-width: 300px;
+  max-width: 300px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.carousel-controls {
+  margin-top: 30px;
+}
+
+.carousel-controls button {
+  padding: 10px 20px;
+  background-color: #ffc400;
+  color: black;
+  border: none;
+  margin: 0 5px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.carousel-controls button:hover {
+    background-color: #e6b800;
+    transform: scale(1.1);
+}
+
+/* Footer */
+.footer {
+  background-color: #fcd563;
+  padding: 30px;
+  text-align: center;
+  color: black;
+}
+
+.footer p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.footer a {
+  color: green;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+#login-toggle-btn {
+    display: none; /* Hide toggle button by default */
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .hero {
+        justify-content: center;
+        text-align: center;
+    }
+    .hero-left {
+        margin-bottom: 40px;
+    }
+    .login-card {
+        margin-right: 0;
+    }
+    /* Adjust hero-buttons for larger mobile/tablet view */
+    .hero-buttons {
+        justify-content: center;
+        width: auto; /* Allow buttons to size based on content */
+    }
+    .btn {
+        margin-right: 10px; /* Keep consistent spacing */
+    }
+}
+
+@media (max-width: 768px) {
+  /* Header adjustments */
+  .menu-toggle {
+    display: block;
+  }
+  header nav ul, .nav-logo {
+    display: none;
+  }
+  header {
+    padding: 15px 20px;
+  }
+  .logo img {
+    height: 60px;
+  }
+
+  /* Hero section adjustments */
+  .hero {
+    flex-direction: column;
+    padding: 60px 20px;
+    justify-content: center;
+  }
+  .hero-left {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     text-align: center;
+  }
+  .hero-left h1 {
+    font-size: 42px;
+  }
+  .hero-left p {
+    font-size: 18px;
+  }
+  .hero-buttons {
+    flex-direction: column; /* Stacks buttons vertically */
+    align-items: center; /* Centers buttons horizontally when stacked */
+    width: 100%;
+    gap: 10px; /* Added gap for spacing between buttons */
+  }
+  .btn {
+     padding: 12px 24px;
+     font-size: 16px;
+     margin-right: 0; /* Removed margin-right to use gap */
+     width: 100%; /* Make buttons take full width of their container */
+     max-width: 250px; /* Optional: Limit button width for better appearance */
+     text-align: center; /* Ensures text is centered within the growing button */
+  }
+  
+  /* Login card adjustments */
+  .login-card {
+      display: none;
+      width: 100%;
+      max-width: 350px;
+      margin: 30px auto 0 auto;
+      padding: 30px 20px;
+  }
+  .login-card.show {
+      display: block;
+  }
+  #login-toggle-btn {
+      display: inline-block;
+      margin-top: 10px;
+  }
+
+  /* General Section adjustments */
+  .about-section, .session-section {
+    flex-direction: column;
+    padding: 40px 20px;
+    margin: 0;
+  }
+  .about-text, .session-text {
+    margin: 0 0 30px 0;
+    text-align: center;
+  }
+  
+  /* HIDE ABOUT US IMAGE ON PHONE */
+  .about-image {
+      display: none;
+  }
+  
+  .session-box {
+      width: 90%;
+  }
+
+  /* Typography adjustments */
+  .about-text h1 { font-size: 28px; }
+  .about-text h3 { font-size: 22px; }
+  
+  /* Carousel adjustments */
+  .carousel h2 {
+      font-size: 28px;
+  }
+  .carousel-container {
+    justify-content: flex-start;
+  }
+  .testimonial-card {
+     min-width: 280px;
+     max-width: 280px;
+  }
+
+  /* Footer adjustments */
+  .footer {
+    padding: 20px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+ <title>Supporting Souls</title>
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+ <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+ <style>
+   /* General Styles */
+   * {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+     font-family: 'Poppins', sans-serif;
+   }
+
+   html {
+     scroll-behavior: smooth;
+   }
+
+   body {
+     background-color: black;
+     color: white;
+     overflow-x: hidden; /* Prevents horizontal scrollbar from animations */
+     transition: filter 0.3s ease-in-out; /* Smooth transition for blur */
+   }
+
+   /* New Blur Effect for Body */
+   body.body-blurred {
+     filter: blur(5px); /* Apply blur to the entire body content */
+   }
+
+   /* Header */
+   header {
+     background-color: #fcd563;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     padding: 0px 40px;
+     position: relative;
+     z-index: 1001;
+     flex-wrap: wrap;
+     width: 100%; /* Explicitly ensure header takes full width */
+   }
+
+   .logo {
+     display: flex;
+     align-items: center;
+   }
+
+   .logo img {
+     height: 80px;
+     transition: all 0.3s ease;
+   }
+
+   .menu-toggle {
+     display: none; /* Hidden on desktop */
+     font-size: 28px;
+     background: none;
+     border: none;
+     cursor: pointer;
+     color: black;
+   }
+
+   nav {
+     flex: 1;
+     margin-left: 40px;
+     cursor: pointer;
+   }
+
+   nav ul {
+     display: flex;
+     justify-content: flex-start;
+     list-style: none;
+     gap: 30px;
+     flex-wrap: wrap;
+   }
+   
+   nav ul a {
+       text-decoration: none;
+       color: inherit;
+   }
+
+   nav ul li {
+     font-weight: 500;
+     transition: color 0.3s ease;
+   }
+
+   nav ul li:hover {
+     color: #333;
+   }
+   
+   .nav-logo img {
+       height: 60px;
+       width: auto;
+       transition: all 0.3s ease;
+   }
+
+   /* Sidebar for Mobile */
+   .sidebar-overlay {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-color: rgba(0, 0, 0, 0.6);
+     z-index: 999;
+     display: none;
+   }
+
+   .sidebar-overlay.active {
+     display: block;
+   }
+
+   .sidebar {
+     display: flex;
+     flex-direction: column;
+     position: fixed;
+     top: 0;
+     left: 0;
+     height: 100%;
+     width: 280px;
+     background-color: #222;
+     padding: 20px;
+     z-index: 1000;
+     transition: transform 0.3s ease-in-out;
+     transform: translateX(-100%);
+   }
+
+   .sidebar.active {
+     transform: translateX(0);
+   }
+
+   .sidebar .close-btn {
+     align-self: flex-end;
+     font-size: 24px;
+     color: white;
+     background: none;
+     border: none;
+     cursor: pointer;
+   }
+
+   .sidebar ul {
+     list-style: none;
+     padding: 0;
+     margin-top: 40px;
+   }
+
+   .sidebar ul li {
+     padding: 15px 0;
+     color: white;
+     border-bottom: 1px solid #444;
+     cursor: pointer;
+     font-size: 18px;
+   }
+
+   /* Hero Section */
+   .hero {
+     display: flex;
+     flex-wrap: wrap;
+     padding: 80px 40px;
+     justify-content: center;
+     align-items: center;
+     min-height: 90vh;
+     gap: 40px;
+   }
+
+   .hero-left {
+     max-width: 600px;
+   }
+
+   .hero-left h1 {
+     font-family: 'Playfair Display', serif;
+     font-size: 72px;
+     font-weight: 800;
+     color: #ffc400;
+     margin-bottom: 20px;
+     line-height: 1.2;
+   }
+
+   .hero-left p {
+     margin-top: 10px;
+     margin-bottom: 30px;
+     font-size: 20px;
+     color: #ccc;
+     letter-spacing: 0.5px;
+   }
+   
+   .hero-buttons {
+      display: flex;
+      gap: 10px;
+   }
+
+   .btn {
+     padding: 14px 28px;
+     background-color: #333;
+     color: white;
+     border: 1px solid white;
+     border-radius: 5px;
+     cursor: pointer;
+     font-size: 18px;
+     transition: all 0.3s ease;
+   }
+
+   .btn:hover {
+     background-color: #27a00c;
+   }
+
+   /* Login Card - Inline (for desktop) */
+   .login-card-inline {
+     background-color: black;
+     border-radius: 30px;
+     border: 2px solid white;
+     color: white;
+     padding: 40px 30px;
+     width: 390px;
+     margin-top: 20px;
+     box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+     position: static;
+     z-index: auto;
+   }
+
+   /* Login Card - Pop-up (for mobile) */
+   .login-card-popup {
+     background-color: black;
+     border-radius: 30px;
+     border: 2px solid white;
+     color: white;
+     padding: 40px 30px;
+     width: 390px;
+     box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+     position: fixed;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     z-index: 1002; /* Above the login overlay */
+     display: none; /* Hidden by default, controlled by JS */
+     opacity: 0;
+     transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+   }
+
+   .login-card-popup.show {
+     display: block;
+     opacity: 1;
+     transform: translate(-50%, -50%) scale(1);
+   }
+
+   .login-card-popup .close-popup-btn {
+     position: absolute;
+     top: 15px;
+     right: 20px;
+     font-size: 24px;
+     color: white;
+     background: none;
+     border: none;
+     cursor: pointer;
+   }
+
+   /* Login Overlay for Pop-up */
+   .login-overlay {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-color: rgba(0, 0, 0, 0.6);
+     z-index: 1001; /* Below login card, above blurred body */
+     display: none; /* Hidden by default */
+     backdrop-filter: blur(3px); /* Optional: blur the overlay itself slightly */
+   }
+
+   .login-overlay.active {
+     display: block;
+   }
+
+   /* Common styles for login card inputs and buttons */
+   .login-card-inline h2, .login-card-popup h2 {
+     text-align: center;
+     margin-bottom: 20px;
+     font-size: 24px;
+     font-weight: 600;
+   }
+
+   .login-card-inline input, .login-card-popup input {
+     width: 100%;
+     padding: 12px;
+     margin: 10px 0;
+     border-radius: 12px;
+     border: 1px solid #ccc;
+     font-size: 14px;
+   }
+
+   .login-card-inline .login-btn, .login-card-popup .login-btn {
+     width: 100%;
+     padding: 12px;
+     background-color: rgb(24, 151, 28);
+     color: black;
+     font-weight: bold;
+     border: none;
+     border-radius: 30px;
+     margin: 10px 0;
+     cursor: pointer;
+     transition: all 0.2s ease;
+   }
+   
+   .login-card-inline .login-btn:hover, .login-card-popup .login-btn:hover {
+       transform: scale(1.05);
+       box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+   }
+
+   .login-card-inline .alt-login, .login-card-popup .alt-login {
+     width: 100%;
+     padding: 12px;
+     background-color: white;
+     color: black;
+     font-weight: 500;
+     border: none;
+     border-radius: 12px;
+     margin: 10px 0;
+     cursor: pointer;
+     transition: transform 0.2s ease;
+   }
+   
+   .login-card-inline .alt-login:hover, .login-card-popup .alt-login:hover {
+       transform: scale(1.03);
+   }
+   
+   .login-card-inline .signup, .login-card-popup .signup {
+     font-size: 14px;
+     text-align: center;
+     margin-top: 10px;
+   }
+
+   .login-card-inline .signup span, .login-card-popup .signup span {
+     color: #00c300;
+     font-weight: bold;
+     cursor: pointer;
+   }
+
+   /* Moving Hashtag Strip */
+    .moving-strip {
+        width: 100%;
+        overflow: hidden;
+        padding: 20px 0;
+        background-color: black;
+        border-top: 1px solid #333;
+        white-space: nowrap;
+        margin-top: 50px;
+    }
+
+    .moving-strip-content {
+        display: inline-block;
+        animation: scroll-left 30s linear infinite;
+    }
+
+    .moving-strip-content span {
+        font-size: 26px;
+        color: #ccc;
+        padding: 0 10px;
+        letter-spacing: 2px;
+    }
+
+    @keyframes scroll-left {
+        from {
+            transform: translateX(0%);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+   
+   /* About Section */
+   .about-section {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     padding: 60px 40px;
+     background-color: black;
+     border-bottom: 1px solid #333;
+     margin-bottom: 50px;
+     gap: 40px;
+   }
+
+   .about-text {
+     flex: 1;
+     max-width: 600px;
+   }
+
+   .about-text h1 {
+     font-size: 36px;
+     margin-bottom: 10px;
+   }
+
+   .about-text h3 {
+     font-size: 28px;
+     margin-bottom: 20px;
+     font-weight: 600;
+   }
+
+   .about-text p {
+     font-size: 16px;
+     line-height: 1.6;
+     margin-bottom: 20px;
+     color: #ccc;
+   }
+
+   .about-text button {
+     background-color: #00c300;
+     color: white;
+     padding: 10px 20px;
+     border-radius: 10px;
+     font-size: 16px;
+     border: 2px solid white;
+     cursor: pointer;
+     transition: background 0.3s;
+   }
+
+   .about-text button:hover {
+     background-color: #008a00;
+   }
+
+   .about-image {
+     flex: 1;
+     text-align: center;
+   }
+
+   .about-image img {
+     max-width: 90%;
+     height: 400px;
+     border-radius: 20px;
+     transition: transform 0.3s ease;
+   }
+   
+   .about-image img:hover {
+       transform: scale(1.05);
+   }
+   
+   /* Session Section */
+   .session-section {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     padding: 80px 40px;
+     gap: 40px;
+   }
+
+   .session-text {
+     flex: 1;
+     max-width: 600px;
+     color: #ccc;
+     font-size: 18px;
+   }
+
+   .session-box {
+     background-color: black;
+     padding: 40px;
+     border: 2px solid white;
+     box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+     border-radius: 10px;
+     max-width: 400px;
+     flex-shrink: 0;
+   }
+
+   .session-box h2 {
+     font-size: 28px;
+     margin-bottom: 20px;
+     text-align: center;
+   }
+
+   .session-box input {
+     width: 100%;
+     padding: 15px;
+     margin-bottom: 20px;
+     border-radius: 6px;
+     border: none;
+     font-size: 16px;
+   }
+
+   .session-box button {
+     width: 100%;
+     padding: 15px;
+     background-color: #f25c05;
+     color: white;
+     border: none;
+     border-radius: 6px;
+     font-size: 16px;
+     cursor: pointer;
+     transition: all 0.3s ease;
+   }
+   
+   .session-box button:hover {
+     background-color: #d94e00;
+     transform: scale(1.02);
+   }
+   
+   /* Testimonial Carousel */
+   .carousel {
+     padding: 60px 20px;
+     text-align: center;
+     width: 100%;
+     border-top: 1px solid #333;
+   }
+
+   .carousel h2 {
+     font-size: 32px;
+     margin-bottom: 40px;
+   }
+
+   .carousel-container {
+     display: flex;
+     overflow-x: auto; /* Enable horizontal scrolling */
+     scroll-behavior: smooth;
+     max-width: 1000px;
+     margin: 0 auto;
+     -ms-overflow-style: none;  /* IE and Edge */
+     scrollbar-width: none;  /* Firefox */
+     padding-bottom: 20px;
+   }
+   
+   .carousel-container::-webkit-scrollbar {
+       display: none; /* Hide scrollbar for Chrome, Safari and Opera */
+   }
+
+   .testimonial-card {
+     background-color: #f0f0f0;
+     color: black;
+     border-radius: 12px;
+     padding: 25px;
+     margin: 0 10px;
+     min-width: 300px;
+     max-width: 300px;
+     flex-shrink: 0;
+     box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+   }
+
+   .carousel-controls {
+     margin-top: 30px;
+   }
+
+   .carousel-controls button {
+     padding: 10px 20px;
+     background-color: #ffc400;
+     color: black;
+     border: none;
+     margin: 0 5px;
+     cursor: pointer;
+     border-radius: 5px;
+     transition: all 0.3s ease;
+   }
+   
+   .carousel-controls button:hover {
+       background-color: #e6b800;
+       transform: scale(1.1);
+   }
+
+   /* Footer */
+   .footer {
+     background-color: #fcd563;
+     padding: 30px;
+     text-align: center;
+     color: black;
+   }
+
+   .footer p {
+     margin: 6px 0;
+     font-size: 14px;
+   }
+
+   .footer a {
+     color: green;
+     text-decoration: none;
+     margin: 0 8px;
+   }
+   
+   #login-toggle-btn {
+       display: none; /* Hide toggle button by default on desktop */
+   }
+
+   /* Responsive Styles */
+   @media (max-width: 992px) {
+       .hero {
+           justify-content: center;
+           text-align: center;
+       }
+       .hero-left {
+           margin-bottom: 40px;
+       }
+       .login-card-inline { /* Adjust margin for inline card on tablets */
+           margin-right: 0;
+       }
+       /* Adjust hero-buttons for larger mobile/tablet view */
+       .hero-buttons {
+           justify-content: center;
+           width: auto; /* Allow buttons to size based on content */
+       }
+       .btn {
+           margin-right: 10px; /* Keep consistent spacing */
+       }
+   }
+   
+   @media (max-width: 768px) {
+     /* Header adjustments */
+     .menu-toggle {
+       display: block;
+     }
+     header nav ul, .nav-logo {
+       display: none;
+     }
+     header {
+       padding: 15px 20px;
+       justify-content: space-between; /* Ensure logo left, toggle right */
+     }
+     .logo img {
+       height: 60px;
+     }
+
+     /* Hero section adjustments */
+     .hero {
+       flex-direction: column;
+       padding: 60px 20px;
+       justify-content: center;
+     }
+     .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%; /* Ensure it takes full width on mobile */
+     }
+     .hero-left h1 {
+       font-size: 42px;
+     }
+     .hero-left p {
+       font-size: 18px;
+     }
+     .hero-buttons {
+       flex-direction: column; /* Stacks buttons vertically */
+       align-items: center; /* Centers buttons horizontally when stacked */
+       width: 100%;
+       gap: 10px; /* Added gap for spacing between buttons */
+     }
+     .btn {
+        padding: 12px 24px;
+        font-size: 16px;
+        margin-right: 0; /* Removed margin-right to use gap */
+        width: 100%; /* Make buttons take full width of their container */
+        max-width: 250px; /* Optional: Limit button width for better appearance */
+        text-align: center; /* Ensures text is centered within the growing button */
+     }
+     
+     /* Login card adjustments */
+     .login-card-inline { /* Hide the inline version on mobile */
+         display: none;
+     }
+     .login-card-popup { /* Ensure pop-up is hidden by default and responsive */
+         width: 90%;
+         max-width: 350px;
+         padding: 30px 20px;
+     }
+     #login-toggle-btn {
+         display: inline-block; /* Show toggle button on mobile */
+         margin-top: 10px;
+     }
+
+     /* General Section adjustments */
+     .about-section, .session-section {
+       flex-direction: column;
+       padding: 40px 20px;
+       margin: 0;
+       margin-bottom: 40px; /* Adjusted margin for mobile */
+     }
+     .about-text, .session-text {
+       margin: 0 0 30px 0;
+       text-align: center;
+       width: 100%; /* Ensure it takes full width on mobile */
+     }
+     
+     /* HIDE ABOUT US IMAGE ON PHONE */
+     .about-image {
+         display: none;
+     }
+     
+     .session-box {
+         width: 90%;
+     }
+
+     /* Typography adjustments */
+     .about-text h1 { font-size: 28px; }
+     .about-text h3 { font-size: 22px; }
+     
+     /* Carousel adjustments */
+     .carousel h2 {
+         font-size: 28px;
+     }
+     .carousel-container {
+       justify-content: flex-start;
+     }
+     .testimonial-card {
+        min-width: 280px;
+        max-width: 280px;
+     }
+
+     /* Footer adjustments */
+     .footer {
+       padding: 20px;
+       font-size: 12px;
+     }
+   }
+ </style>
+</head>
+
+<body>
+ <!-- Overlay for sidebar (existing) -->
+ <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+ <!-- New overlay for login pop-up -->
+ <div class="login-overlay" id="login-overlay"></div>
+
+ <header>
+   <div class="logo">
+     <a href="#"><img alt="Logo" src="logo.png" /></a>
+   </div>
+   <nav>
+     <ul>
+       <li><a href="#home">Home</a></li>
+       <li><a href="#about">About</a></li>
+       <li><a href="#book">Book</a></li>
+       <li><a href="#reviews">Reviews</a></li>
+       <li><a href="#contact">Contact</li>
+     </ul>
+   </nav>
+   <div class="nav-logo">
+     <a href="https://wu-nu.in/"><img alt="WUNU Logo" src="WhatsApp Image 2025-07-22 at 14.16.23_1d727757.jpg" /></a>
+   </div>
+   <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+ </header>
+
+ <div class="sidebar" id="sidebar">
+   <button class="close-btn" onclick="toggleSidebar()">✖</button>
+   <ul>
+     <li onclick="window.location.href='#home'; toggleSidebar();">Home</li>
+     <li onclick="window.location.href='#about'; toggleSidebar();">About</li>
+     <li onclick="window.location.href='#book'; toggleSidebar();">Book</li>
+     <li onclick="window.location.href='#reviews'; toggleSidebar();">Reviews</li>
+     <li onclick="window.location.href='#contact'; toggleSidebar();">Contact</li>
+   </ul>
+ </div>
+
+ <section class="hero" id="home">
+   <div class="hero-left" data-aos="fade-right">
+     <h1>SMALL STEPS<br />EVERYDAY</h1>
+     <p>“Every chart tells a story. Every soul has a script.”</p>
+     <div class="hero-buttons">
+       <a href="#book"><button class="btn">GET STARTED</button></a>
+       <button class="btn" id="login-toggle-btn">LOGIN</button>
+     </div>
+   </div>
+   <!-- The inline login card for desktop view -->
+   <div class="login-card-inline" id="login-card-inline" data-aos="fade-left">
+     <h2>Welcome!</h2>
+     <input placeholder="Username" type="text" />
+     <input placeholder="Password" type="password" />
+     <button class="login-btn">LOGIN</button>
+     <button class="alt-login">Continue with Google</button>
+     <p class="signup">Don’t have an Account? <span>Sign Up</span></p>
+   </div>
+ </section>
+
+ <!-- The pop-up login card (hidden by default, shown on mobile click) -->
+ <div class="login-card-popup" id="login-card-popup">
+   <h2>Welcome!</h2>
+   <input placeholder="Username" type="text" />
+   <input placeholder="Password" type="password" />
+   <button class="login-btn">LOGIN</button>
+   <button class="alt-login">Continue with Google</button>
+   <p class="signup">Don’t have an Account? <span>Sign Up</span></p>
+   <button class="close-popup-btn" id="close-login-popup-btn">✖</button>
+ </div>
+
+ <div class="moving-strip" data-aos="fade-up">
+    <div class="moving-strip-content">
+        <span>#Consultancy   #Business Solutions   #Lifestyle   #Astrology   #Personal   #IT   #SpiritualAwakening</span>
+        <span>#Consultancy   #Business Solutions   #Lifestyle   #Astrology   #Personal   #IT   #SpiritualAwakening</span>
+    </div>
+ </div>
+
+ <section class="about-section" id="about">
+   <div class="about-image" data-aos="zoom-in">
+     <img alt="About Us Image" src="photo logo.jpg" />
+   </div>
+   <div class="about-text" data-aos="fade-up">
+     <h1>ABOUT US</h1>
+     <h3>SUPPORTING SOULS</h3>
+     <p>Founded by Sarbojit Mishra, a seasoned corporate leader with 26 years of CXO-level experience, Supporting Souls bridges the gap between ancient wisdom and modern realities. Sarbojit’s unique approach combines deep insights from Vedic astrology, intuitive guidance, and practical life strategies to help you navigate life's complexities with clarity and confidence. At Supporting Souls, we empower individuals to align their life's purpose, unlock hidden potential, and thrive in personal and professional realms. Your journey toward clarity, purpose, and transformation starts here.</p>
+     <button>KNOW MORE</button>
+   </div>
+ </section>
+
+ <section class="session-section" id="book">
+   <div class="session-text" data-aos="fade-right">
+     <h2>Ready to Begin?</h2>
+     <p>Begin your journey with personalized insights and sessions tailored to your life goals. Our sessions are guided by years of experience in astrology and life coaching, offering you clarity and transformation. Book now and step into a journey of empowerment, purpose, and personal evolution.</p>
+   </div>
+   <div class="session-box" data-aos="fade-left">
+     <h2>BOOK A SESSION</h2>
+     <input placeholder="ENTER EMAIL ID" type="email" />
+     <button onclick="window.location.href='get tickets.html'">GET TICKETS</button>
+   </div>
+ </section>
+
+ <section class="carousel" id="reviews">
+   <h2 data-aos="fade-down">WHAT PEOPLE SAY</h2>
+   <div class="carousel-container" id="testimonial-carousel" data-aos="fade-up">
+     <div class="testimonial-card">"Sarbojit's blend of logic and mysticism..."<br /><br /><strong>Priya R, Bangalore</strong><br />04 June 2023</div>
+     <div class="testimonial-card">"His predictions were spot on..."<br /><br /><strong>Ramesh T, Mumbai</strong><br />03 June 2023</div>
+     <div class="testimonial-card">"Combining ancient wisdom with modern tech..."<br /><br /><strong>Shubhranshu A, Bhubaneswar</strong><br />01 June 2023</div>
+     <div class="testimonial-card">"Truly enlightening experience..."<br /><br /><strong>Anita D, Delhi</strong><br />31 May 2023</div>
+     <div class="testimonial-card">"Life-changing insights..."<br /><br /><strong>Rahul K, Pune</strong><br />30 May 2023</div>
+     <div class="testimonial-card">"Profound and accurate readings..."<br /><br /><strong>Neha S, Kolkata</strong><br />29 May 2023</div>
+   </div>
+   <div class="carousel-controls" data-aos="fade-up">
+     <button onclick="scrollCarousel(-1)">←</button>
+     <button onclick="scrollCarousel(1)">→</button>
+   </div>
+ </section>
+
+ <footer class="footer" id="contact">
+   <p>© SUPPORTING SOULS LLP. ALL RIGHTS RESERVED.</p>
+   <p>PAN: XXXXXXX | LLPIN: XXXXX | GST: XXXXXXX</p>
+   <p><a href="#">PRIVACY POLICY</a> | <a href="#">TERMS OF USE</a></p>
+ </footer>
+
+ <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+ <script>
+   AOS.init({
+     duration: 1000,
+     once: true,
+   });
+
+   function toggleSidebar() {
+     const sidebar = document.getElementById('sidebar');
+     const sidebarOverlay = document.getElementById('sidebar-overlay');
+     sidebar.classList.toggle('active');
+     sidebarOverlay.classList.toggle('active');
+   }
+
+   function scrollCarousel(direction) {
+     const container = document.getElementById('testimonial-carousel');
+     const scrollAmount = 320;
+     container.scrollLeft += direction * scrollAmount;
+   }
+   
+   document.addEventListener("DOMContentLoaded", () => {
+       const loginToggleBtn = document.getElementById('login-toggle-btn');
+       const loginCardInline = document.getElementById('login-card-inline');
+       const loginCardPopup = document.getElementById('login-card-popup');
+       const loginOverlay = document.getElementById('login-overlay');
+       const closeLoginPopupBtn = document.getElementById('close-login-popup-btn');
+
+       // Function to open the login pop-up
+       const openLoginPopup = () => {
+           loginCardPopup.classList.add('show');
+           loginOverlay.classList.add('active');
+           document.body.classList.add('body-blurred');
+           document.body.style.overflow = 'hidden'; // Prevent scrolling when pop-up is open
+       };
+
+       // Function to close the login pop-up
+       const closeLoginPopup = () => {
+           loginCardPopup.classList.remove('show');
+           loginOverlay.classList.remove('active');
+           document.body.classList.remove('body-blurred');
+           document.body.style.overflow = ''; // Restore scrolling
+       };
+
+       // Event listener for the login toggle button
+       if (loginToggleBtn) {
+           loginToggleBtn.addEventListener('click', () => {
+               // Only open pop-up on smaller screens
+               if (window.innerWidth <= 768) {
+                   openLoginPopup();
+               } else {
+                   // On larger screens, the inline card is handled by CSS display property
+                   // No action needed here as the inline card is always visible on desktop
+               }
+           });
+       }
+
+       // Event listener for clicking the login overlay to close the pop-up
+       if (loginOverlay) {
+           loginOverlay.addEventListener('click', closeLoginPopup);
+       }
+
+       // Event listener for the close button inside the pop-up
+       if (closeLoginPopupBtn) {
+           closeLoginPopupBtn.addEventListener('click', closeLoginPopup);
+       }
+
+       // Function to set login card visibility based on screen size
+       const setLoginCardVisibility = () => {
+           if (window.innerWidth > 768) {
+               // Desktop view: Show inline login card, hide toggle button, ensure pop-up is hidden
+               if (loginCardInline) loginCardInline.style.display = 'block';
+               if (loginToggleBtn) loginToggleBtn.style.display = 'none';
+               closeLoginPopup(); // Ensure pop-up is closed and blur removed
+           } else {
+               // Mobile view: Hide inline login card, show toggle button
+               if (loginCardInline) loginCardInline.style.display = 'none';
+               if (loginToggleBtn) loginToggleBtn.style.display = 'inline-block';
+               // Pop-up visibility is handled by openLoginPopup/closeLoginPopup
+           }
+       };
+
+       // Initial call and on resize
+       window.addEventListener('resize', setLoginCardVisibility);
+       setLoginCardVisibility(); // Call on DOMContentLoaded
+   });
+ </script>
+</body>
+</html>

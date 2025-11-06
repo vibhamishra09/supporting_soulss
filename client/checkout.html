@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Supporting Souls</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* General Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: black;
+      color: white;
+      overflow-x: hidden;
+      min-height: 100vh; /* Ensure body takes full viewport height */
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background-color: #fcd563;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0px 40px;
+      position: relative;
+      z-index: 1001;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 80px;
+      transition: all 0.3s ease;
+    }
+
+    nav {
+      flex: 1;
+      margin-left: 40px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: flex-start;
+      list-style: none;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    
+    nav ul a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    nav ul li {
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li:hover {
+      color: #333;
+    }
+    
+    .nav-logo img {
+        height: 60px;
+        width: auto;
+        transition: all 0.3s ease;
+    }
+
+    /* Main Content Area */
+    .checkout-container {
+      flex-grow: 1; /* Allow container to take available space */
+      display: flex;
+      flex-direction: column; /* Default to column for mobile */
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background-color: black;
+    }
+
+    .checkout-content {
+      display: flex;
+      flex-wrap: wrap; /* Allow wrapping for responsiveness */
+      background-color: #4CAF50; /* Green background as per image */
+      border-radius: 20px;
+      padding: 30px;
+      gap: 30px;
+      max-width: 1200px; /* Limit overall width */
+      width: 100%; /* Ensure it takes full width up to max-width */
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .booking-details {
+      flex: 1;
+      min-width: 300px; /* Minimum width for details section */
+      background-color: black;
+      border-radius: 15px;
+      padding: 30px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+
+    .booking-details .checkout-btn {
+      background-color: #ffc400;
+      color: black;
+      font-weight: bold;
+      padding: 12px 25px;
+      border-radius: 10px;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      text-align: center;
+      margin-bottom: 20px; /* Space below button */
+    }
+
+    .booking-details .checkout-btn:hover {
+      background-color: #e6b800;
+      transform: scale(1.02);
+    }
+
+    .booking-info p {
+      margin-bottom: 10px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .booking-info p strong {
+      color: #ffc400; /* Highlight labels */
+      margin-right: 5px;
+    }
+
+    .qr-payment {
+      flex: 1;
+      min-width: 300px; /* Minimum width for QR section */
+      background-color: white;
+      border-radius: 15px;
+      padding: 30px;
+      color: black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .qr-payment .profile-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .qr-payment .profile-header img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+      background-color: #ccc; /* Placeholder for user icon */
+    }
+
+    .qr-payment .profile-header span {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .qr-payment .qr-code-img {
+      width: 200px;
+      height: 200px;
+      background-color: #f0f0f0; /* Placeholder for QR code */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .qr-payment .qr-code-img img {
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+    }
+
+    .qr-payment .upi-id {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .qr-payment .scan-text {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .qr-payment .payment-success-btn {
+        background-color: #00c300;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .qr-payment .payment-success-btn:hover {
+        background-color: #008a00;
+        transform: scale(1.02);
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #fcd563;
+      padding: 30px;
+      text-align: center;
+      color: black;
+      margin-top: auto; /* Push footer to the bottom */
+    }
+
+    .footer p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: green;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    /* New Thank You Screen Styles */
+    .thank-you-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: white;
+      color: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 2em;
+      font-weight: bold;
+      z-index: 2000; /* Ensure it's on top of everything */
+      opacity: 0; /* Start hidden */
+      visibility: hidden; /* Start hidden */
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .thank-you-screen.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .thank-you-screen p {
+        margin-bottom: 20px;
+    }
+
+    .thank-you-screen .home-button {
+        background-color: #ffc400;
+        color: black;
+        font-weight: bold;
+        padding: 15px 30px;
+        border-radius: 10px;
+        border: none;
+        font-size: 1.2em;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        text-decoration: none; /* For the anchor tag */
+        display: inline-block; /* For the anchor tag */
+    }
+
+    .thank-you-screen .home-button:hover {
+        background-color: #e6b800;
+        transform: scale(1.05);
+    }
+
+
+    /* Responsive Styles */
+    @media (min-width: 769px) {
+      .checkout-content {
+        flex-direction: row; /* Side-by-side on larger screens */
+        justify-content: center;
+      }
+      .booking-details, .qr-payment {
+        flex: 1;
+        max-width: 45%; /* Adjust width for side-by-side layout */
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        justify-content: space-between;
+      }
+      .logo img {
+        height: 60px;
+      }
+      nav {
+        display: none; /* Hide nav on mobile */
+      }
+      .nav-logo {
+        display: none; /* Hide WUNU logo on mobile if not needed */
+      }
+      .checkout-container {
+        padding: 20px 15px;
+      }
+      .checkout-content {
+        padding: 20px;
+        gap: 20px;
+      }
+      .booking-details, .qr-payment {
+        min-width: unset; /* Remove min-width to allow full width */
+        width: 100%; /* Take full width on mobile */
+        padding: 25px;
+      }
+      .booking-details .checkout-btn {
+        font-size: 16px;
+      }
+      .booking-info p {
+        font-size: 14px;
+      }
+      .qr-payment .profile-header span {
+        font-size: 16px;
+      }
+      .qr-payment .qr-code-img {
+        width: 180px;
+        height: 180px;
+      }
+      .qr-payment .upi-id {
+        font-size: 14px;
+      }
+      .qr-payment .scan-text {
+        font-size: 12px;
+      }
+      .thank-you-screen {
+        font-size: 1.5em; /* Adjust font size for mobile */
+      }
+      .thank-you-screen .home-button {
+        font-size: 1em;
+        padding: 12px 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+
+  <main class="checkout-container">
+    <div class="checkout-content">
+      <div class="booking-details">
+        <button class="checkout-btn">CHECKOUT</button>
+        <p style="margin-top: 10px; margin-bottom: 20px; font-size: 14px; color: #ccc;">THANK YOU FOR YOUR TIME AND EFFORTS! NOW YOU CAN HEAD UP FOR CHECKOUT BY SCANNING THE QR CODE</p>
+        <div class="booking-info">
+          <p><strong>NAME :</strong> <span id="display-name"></span></p>
+          <p><strong>EMAIL ID :</strong> <span id="display-email"></span></p>
+          <p><strong>PHONE NO :</strong> <span id="display-phone"></span></p>
+          <p><strong>SELECTED DATE AND TIME :</strong> <span id="display-date-time"></span></p>
+          <p><strong>SELECTED SERVICE :</strong> <span id="display-service"></span></p>
+          <p><strong>QUESTION :</strong> <span id="display-question"></span></p>
+        </div>
+      </div>
+      <div class="qr-payment">
+        <div class="profile-header">
+          <img src="https://placehold.co/40x40/cccccc/000000?text=👤" alt="User Icon" />
+          <span>Sarbojit Mishra</span>
+        </div>
+        <div class="qr-code-img">
+          <!-- Placeholder for QR Code image. In a real application, this would be dynamically generated or loaded. -->
+          <img src="https://placehold.co/200x200/000000/FFFFFF?text=QR+Code" alt="QR Code" id="qrCodeImage"/>
+        </div>
+        <p class="upi-id">UPI ID: sarbojit.mishra@oksbi</p>
+        <p class="scan-text">Scan to pay with any UPI app</p>
+        <button class="payment-success-btn" id="simulatePaymentBtn">Simulate Payment</button> <!-- Changed button text -->
+        <div id="paymentStatus" style="margin-top: 15px; font-weight: bold;"></div> <!-- Removed initial color -->
+      </div>
+    </div>
+  </main>
+
+  <!-- New Thank You Screen -->
+  <div class="thank-you-screen" id="thankYouScreen">
+    <p>Thanks for the payment!</p>
+    <a href="final_index_s_img_hidden_verified.html" class="home-button">Back to Home</a>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const displayName = document.getElementById('display-name');
+      const displayEmail = document.getElementById('display-email');
+      const displayPhone = document.getElementById('display-phone');
+      const displayDateTime = document.getElementById('display-date-time');
+      const displayService = document.getElementById('display-service');
+      const displayQuestion = document.getElementById('display-question');
+      const simulatePaymentBtn = document.getElementById('simulatePaymentBtn');
+      const paymentStatus = document.getElementById('paymentStatus');
+      const qrCodeImage = document.getElementById('qrCodeImage');
+      const checkoutContainer = document.querySelector('.checkout-container'); // Get the main content container
+      const thankYouScreen = document.getElementById('thankYouScreen'); // Get the new thank you screen
+      const header = document.querySelector('header');
+      const footer = document.querySelector('footer');
+
+      let bookingData = null; // Declare bookingData in a scope accessible by simulatePaymentBtn
+
+      // Retrieve data from localStorage
+      const storedBooking = localStorage.getItem('currentBooking');
+      if (storedBooking) {
+        bookingData = JSON.parse(storedBooking);
+        displayName.textContent = bookingData.name || 'N/A';
+        displayEmail.textContent = bookingData.email || 'N/A';
+        displayPhone.textContent = bookingData.phone || 'N/A';
+        displayDateTime.textContent = bookingData.dateTime || 'N/A';
+        displayService.textContent = bookingData.service || 'N/A';
+        displayQuestion.textContent = bookingData.question || 'N/A';
+
+        // --- IMPORTANT: Replace 'sarbojit.mishra@oksbi' with your actual Google Pay UPI ID ---
+        const upiId = "sarbojitmishra-2@oksbi"; // Your Google Pay UPI ID goes here
+        const transactionAmount = bookingData.price || "0.00"; // Get price from booking data
+        const payeeName = "Sarbojit Mishra"; // Your name or business name
+
+        // Constructing a basic UPI deep link. This link will work with Google Pay and other UPI apps.
+        const upiDeepLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${transactionAmount}&cu=INR`;
+        
+        // Using a QR code API to generate the QR code image from the UPI deep link.
+        qrCodeImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiDeepLink)}`;
+        qrCodeImage.alt = `QR Code for UPI payment to ${payeeName} for ${transactionAmount}`;
+
+      } else {
+        paymentStatus.style.color = 'red';
+        paymentStatus.textContent = 'No booking data found. Please go back and confirm a booking.';
+        // Optionally hide payment section if no data
+        simulatePaymentBtn.style.display = 'none';
+        qrCodeImage.style.display = 'none';
+      }
+
+      // Simulate Payment Success/Failure
+      simulatePaymentBtn.addEventListener('click', async () => {
+        if (!bookingData) {
+          paymentStatus.style.color = 'red';
+          paymentStatus.textContent = 'No booking data to process payment.';
+          return;
+        }
+
+        paymentStatus.style.color = 'orange';
+        paymentStatus.textContent = 'Processing payment...';
+
+        // Simulate a delay for payment processing
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        // Introduce a random chance for success or failure for demonstration
+        const isPaymentSuccessful = Math.random() > 0.3; // 70% chance of success, 30% chance of failure
+
+        if (isPaymentSuccessful) {
+            // Construct the message for WhatsApp (conceptual)
+            const whatsappMessage = `
+            New Booking Confirmation:
+            Name: ${bookingData.name}
+            Email: ${bookingData.email}
+            Phone: ${bookingData.phone}
+            Date & Time: ${bookingData.dateTime}
+            Service: ${bookingData.service}
+            Amount Paid: ₹${bookingData.price}
+            Question: ${bookingData.question}
+            `;
+
+            paymentStatus.style.color = 'green';
+            paymentStatus.textContent = 'Payment successful!';
+            localStorage.removeItem('currentBooking'); // Clear local storage after simulated success
+
+            // Hide the main checkout content and show the thank you screen
+            checkoutContainer.style.display = 'none'; // Hide the main content
+            header.style.display = 'none'; // Hide the header
+            footer.style.display = 'none'; // Hide the footer
+            thankYouScreen.classList.add('show'); // Show the thank you screen with fade-in effect
+        } else {
+            paymentStatus.style.color = 'red';
+            paymentStatus.textContent = 'Payment not completed. Please try again.';
+            // Do NOT clear localStorage, as the booking is still pending.
+            // Do NOT hide the main content or show the thank you screen.
+        }
+      });
+    });
+  </script>
+</body>
+</html>
